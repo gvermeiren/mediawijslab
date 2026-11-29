@@ -225,6 +225,10 @@ svg.map{width:100%;height:auto;display:block;border-radius:24px;border:1px solid
 .segs{display:flex;gap:5px;flex:1}
 .segs i{flex:1;height:8px;border-radius:99px;background:var(--sunk)}
 .segs i.on{background:var(--accent)}
+.segs button{flex:1;height:8px;border-radius:99px;border:0;padding:0;margin:0;background:var(--accent);cursor:pointer;position:relative}
+.segs button.gezien{background:color-mix(in srgb, var(--accent) 45%, var(--sunk))}
+.segs button::before{content:'';position:absolute;inset:-12px -2px}
+.segs button:hover,.segs button:focus-visible{filter:brightness(1.15);outline-offset:4px}
 .lessonTitle{margin:16px 0 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
 .step{display:grid;gap:18px;margin-top:6px}
 .step h2{font-size:1.75rem;letter-spacing:-.01em}
@@ -1027,22 +1031,50 @@ const LAB = {
   /* Het Gerucht: een wolkje met een fluistermond. Vaste kleuren, leesbaar in beide thema's. */
   tegenspeler: { naam: 'Het Gerucht', heldBreedte: 92,
     svg: (w=56) => `<svg class="gerucht" viewBox="0 0 80 56" width="${w}" height="${Math.round(w*56/80)}" aria-hidden="true"><path d="M18 46 C7 46 4 35 12 31 C9 20 22 13 30 19 C33 9 50 8 54 18 C63 14 73 22 69 31 C77 34 75 46 65 46 Z" fill="#B9A6E8" stroke="#6E56B8" stroke-width="2"/><circle cx="33" cy="30" r="4.6" fill="#fff"/><circle cx="34" cy="31" r="2.2" fill="#2a1d17"/><circle cx="49" cy="30" r="4.6" fill="#fff"/><circle cx="50" cy="31" r="2.2" fill="#2a1d17"/><ellipse cx="41" cy="39" rx="3.4" ry="2.4" fill="#2a1d17"/><path d="M72 18 q4 -3 7 0 M71 11 q6 -5 11 0" fill="none" stroke="#6E56B8" stroke-width="1.8" stroke-linecap="round"/><path d="M8 52 q-3 2 -6 0" fill="none" stroke="#6E56B8" stroke-width="1.6" stroke-linecap="round"/></svg>` },
+  /* Gidsen herwerkt op 29 nov 2026: Arne (jong) met kuif en camera, Noor (tiener) met lang haar, gouden bril en potlood, Kurt (volw) met grijze kuif en baard. */
   gidsen: {
-    /* Arne: warrig haar, oranje hoodie, camera om de nek */
-    jong: {bg:'#FFD27A', skin:'#E8B48F', shirt:'#E8590C',
-      back: '',
-      acc: '<path d="M36 70 L50 92 L64 70" fill="none" stroke="#3B2A20" stroke-width="2"/><rect x="41" y="86" width="18" height="12" rx="3" fill="#2E3440"/><circle cx="50" cy="92" r="4" fill="#9FB4C7" stroke="#1C2128" stroke-width="1.5"/><rect x="53" y="87.5" width="4" height="2.5" rx="1" fill="#FFD27A"/>',
-      front: '<path d="M30.5 44 C29 30 37 23 46 24 C47 20 55 20 57 24 C66 23 72 31 69.5 44 C67 37 64 35 60 34 C61 38 58 39 56 36 C53 39 48 39 46 35 C43 38 39 38 40 34 C35 35 32 38 30.5 44 Z" fill="#7A4A26"/><circle cx="38.5" cy="52" r="3" fill="#E37A6C" opacity=".45"/><circle cx="61.5" cy="52" r="3" fill="#E37A6C" opacity=".45"/>'},
-    /* Noor: lang donker haar, ronde bril, potlood achter het oor */
-    tiener: {bg:'#2A1A24', skin:'#C68A63', shirt:'#1F8A8A',
-      back: '<path d="M29 44 C28 24 40 21 50 21 C60 21 72 24 71 44 L74 86 C66 90 60 86 58 80 L42 80 C40 86 34 90 26 86 Z" fill="#1E1412"/>',
-      acc: '<path d="M34 72 L42 104 M66 72 L58 104" stroke="#167272" stroke-width="5"/>',
-      front: '<path d="M31 42 C32 28 41 24 50 24 C60 24 68 28 69 42 C63 34 56 31 49 31 C43 32 36 36 31 42 Z" fill="#1E1412"/><circle cx="43" cy="47" r="5.6" fill="none" stroke="#C9A227" stroke-width="1.8"/><circle cx="57" cy="47" r="5.6" fill="none" stroke="#C9A227" stroke-width="1.8"/><path d="M48.6 47 L51.4 47" stroke="#C9A227" stroke-width="1.8"/><path d="M66 30 L76 40" stroke="#F2C14E" stroke-width="3.2" stroke-linecap="round"/><path d="M75 39 L78 42" stroke="#2a1d17" stroke-width="3.2" stroke-linecap="round"/>'},
-    /* Kurt: kort grijs haar, korte baard, colbert met pen in de borstzak */
-    volw: {bg:'#DCE3EA', skin:'#EAC3A2', shirt:'#2B3A55',
-      back: '',
-      acc: '<path d="M40 70 L50 86 L60 70 Z" fill="#F3F5F8"/><path d="M38 70 L50 92 L44 104 L30 104 Z" fill="#1E2A3E"/><path d="M62 70 L50 92 L56 104 L70 104 Z" fill="#1E2A3E"/><rect x="60" y="82" width="9" height="2.5" fill="#C9D3DE"/><path d="M63 76 L63 83" stroke="#B3261E" stroke-width="2" stroke-linecap="round"/>',
-      front: '<path d="M31 41 C32 29 41 25 50 25 C59 25 68 29 69 41 C64 35 58 33 50 33 C42 33 36 35 31 41 Z" fill="#A7A9AC"/><path d="M33 50 C34 62 42 66 50 66 C58 66 66 62 67 50 C64 57 58 59 50 59 C42 59 36 57 33 50 Z" fill="#8E9094"/>'}
+    "jong": {
+      "bg": "#FFD27A",
+      "skin": "#E8B48F",
+      "shirt": "#E8590C",
+      "face": "round",
+      "eyes": "wide",
+      "nose": "button",
+      "tilt": 4,
+      "brow": "#6B3C21",
+      "shoulders": "M9 104Q13 78 34 73L48 76L64 72Q85 82 91 104Z",
+      "back": "<path d=\"M28 45Q24 30 36 25L48 23Q66 21 73 37L70 50L66 44H34L30 50Z\" fill=\"#7A4A26\"/>",
+      "acc": "<path d=\"M40 72q10 9 20-1\" fill=\"none\" stroke=\"#B93C09\" stroke-width=\"4\"/><path d=\"M31 73l18 19 18-21\" fill=\"none\" stroke=\"#3B2A20\" stroke-width=\"3\"/><rect x=\"35\" y=\"84\" width=\"29\" height=\"18\" rx=\"5\" fill=\"#2E3440\"/><path d=\"M39 84v-3h9v3\" fill=\"#414F5F\"/><circle cx=\"49\" cy=\"93\" r=\"7\" fill=\"#18222D\"/><circle cx=\"49\" cy=\"93\" r=\"4.5\" fill=\"#8EB8C9\"/><path d=\"M46 91q1-2 3-2\" fill=\"none\" stroke=\"#D8F3F3\" stroke-width=\"2\" stroke-linecap=\"round\"/><rect x=\"57\" y=\"87\" width=\"4\" height=\"3\" rx=\"1\" fill=\"#FFD27A\"/>",
+      "front": "<path d=\"M29 43Q24 32 35 26L31 21L45 23L48 17L55 24Q68 21 73 36L69 45L62 34L58 39L51 34L44 39L39 34Z\" fill=\"#7A4A26\"/><path d=\"M35 29l9-2 6-4M55 28q7-2 12 6\" fill=\"none\" stroke=\"#B07841\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"37\" cy=\"53\" r=\"3\" fill=\"#E37A6C\" opacity=\".4\"/><circle cx=\"63\" cy=\"53\" r=\"3\" fill=\"#E37A6C\" opacity=\".4\"/>"
+    },
+    "tiener": {
+      "bg": "#2A1A24",
+      "skin": "#C68A63",
+      "shirt": "#1F8A8A",
+      "face": "long",
+      "eyes": "almond",
+      "nose": "button",
+      "tilt": -2,
+      "brow": "#3C251E",
+      "shoulders": "M11 104Q15 82 35 73L48 75L63 72Q83 81 89 104Z",
+      "back": "<path d=\"M26 43Q22 22 42 19Q62 13 73 33L77 83Q66 93 60 83L58 62H41L39 84Q30 92 22 84Z\" fill=\"#1E1412\"/><path d=\"M27 42l1 37q2 5 6 3l2-38ZM68 39l4 43-5-1-5-40Z\" fill=\"#49312A\"/>",
+      "acc": "<path d=\"M35 74l7 30M64 74l-6 30\" stroke=\"#126B70\" stroke-width=\"6\"/><path d=\"M42 74q8 7 16 0\" fill=\"none\" stroke=\"#54B6AD\" stroke-width=\"3\"/>",
+      "front": "<path d=\"M28 43Q25 27 41 21Q58 14 71 32L70 43Q59 40 56 27Q49 37 28 43Z\" fill=\"#1E1412\"/><path d=\"M34 30q9-7 16-7\" fill=\"none\" stroke=\"#634439\" stroke-width=\"3\" stroke-linecap=\"round\"/><g fill=\"none\" stroke=\"#E1BA53\" stroke-width=\"2.4\"><ellipse cx=\"42\" cy=\"46\" rx=\"6.3\" ry=\"6\"/><ellipse cx=\"58\" cy=\"46\" rx=\"6.3\" ry=\"6\"/><path d=\"M48.3 46h3.4M35.7 44l-4-1M64.3 44l4-1\"/></g><path d=\"M69 27l11 15\" stroke=\"#F2C14E\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"m78 40 4 7-6-4Z\" fill=\"#D9AB82\"/><path d=\"m80 44 2 3-3-1Z\" fill=\"#2A1D17\"/>"
+    },
+    "volw": {
+      "bg": "#DCE3EA",
+      "skin": "#EAC3A2",
+      "shirt": "#2B3A55",
+      "face": "angular",
+      "eyes": "calm",
+      "nose": "broad",
+      "tilt": 0,
+      "brow": "#6D6F73",
+      "shoulders": "M7 104Q12 80 32 73L50 72L67 74Q87 82 93 104Z",
+      "back": "<path d=\"M29 43Q25 30 36 24Q50 18 65 26L71 43L67 49L64 36H36L33 50Z\" fill=\"#8E9094\"/>",
+      "acc": "<path d=\"M40 71l10 14 11-14-3 31H42Z\" fill=\"#F3F5F8\"/><path d=\"M33 73l17 18-8 13H24l6-23ZM67 74L50 91l9 13h18l-6-23Z\" fill=\"#1E2A3E\"/><path d=\"M64 82v9\" stroke=\"#B3261E\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M59 90h13\" stroke=\"#C9D3DE\" stroke-width=\"3\"/>",
+      "front": "<path d=\"M29 42Q26 30 36 25Q43 15 59 21Q72 23 70 40L63 35Q55 29 45 33L34 40Z\" fill=\"#A7A9AC\"/><path d=\"M36 29q9-8 22-4\" fill=\"none\" stroke=\"#DEE0DD\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M31 48l5 4 2 6 2 6q10 10 20 0l3-7 2-7 4-2q1 15-9 21-10 8-20 0-10-7-9-21Z\" fill=\"#8E9094\"/><path d=\"M35 57q0 7 6 11M65 57q0 7-6 11\" fill=\"none\" stroke=\"#B7BABC\" stroke-width=\"3\" stroke-linecap=\"round\"/>"
+    }
   },
   /* één lijn-icoon per halte (24×24, alleen lijnen) */
   iconen: [
@@ -3200,23 +3232,22 @@ function leesKnop(tekst){
 const flask = () => svgEl(LAB.logo);
 
 /* ---------- gidsen (getekend) ---------- */
+/* Vernieuwd op 29 nov 2026 (gidsen ronde 1): warmere basis met nek, neus en wenkbrauwen. Optionele vormvelden per gids:
+   face, eyes, nose, tilt, shoulders, ink, brow (zie NASLAG.md). De cirkelkleur komt altijd uit bg (geen automatische verdonkering meer, zodat AI-wijs zijn lichte sectorkleur houdt). */
 let gid = 0;
 const LOOK = LAB.gidsen;
 function guideMarkup(p, mood, size, extra){
-  const c = LOOK[p], id = 'g'+(++gid), ink='#2a1d17';
-  const eyes = mood==='happy'
-    ? `<path d="M39.5 47 Q43 43 46.5 47" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/><path d="M53.5 47 Q57 43 60.5 47" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`
-    : `<circle cx="43" cy="46" r="2.6" fill="${ink}"/><circle cx="57" cy="46" r="2.6" fill="${ink}"/>`;
-  const brows = mood==='hmm' ? `<path d="M39 39.5 L46 38" stroke="${ink}" stroke-width="2" stroke-linecap="round"/><path d="M54 36.5 L61 38.5" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>` : '';
-  const mouth = mood==='happy' ? 'M43 54 Q50 61.5 57 54' : mood==='hmm' ? 'M45 56.5 Q50 54.5 55 57' : 'M45 55 Q50 58.5 55 55';
-  const ears = `<circle cx="31.5" cy="47" r="4" fill="${c.skin}"/><circle cx="68.5" cy="47" r="4" fill="${c.skin}"/>`;
-  const neck = `<rect x="45" y="58" width="10" height="14" fill="${c.skin}"/>`;
-  const body = `<path d="M14 104 C14 80 30 70 50 70 C70 70 86 80 86 104 Z" fill="${c.shirt}"/>`;
-  const head = `<circle cx="50" cy="45" r="19" fill="${c.skin}"/>`;
-  const back = c.back||'', front = c.front||'', acc = c.acc||'';
-  return `<svg class="guide" viewBox="0 0 100 100" width="${size}" height="${size}" ${extra||''} aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath></defs>
-    <g clip-path="url(#${id})"><rect width="100" height="100" fill="${c.bg}"/>${back}${neck}${body}${acc}${ears}${head}${eyes}${brows}<path d="${mouth}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>${front}</g></svg>`;
+ const looks=LAB.gidsen||LOOK||{},c=looks[p]||looks.jong||Object.values(looks)[0]||{},id='g'+(++gid),ink=c.ink||'#302620',skin=c.skin||'#E3B58F',shirt=c.shirt||'#2E5E73',m=['neutral','happy','hmm'].includes(mood)?mood:'neutral',e=c.eyes==='wide'||c.eyes==='almond'?8:7,x=50-e,z=50+e;
+ const ns=s=>String(s||'').replace(/\bid=(['"])([^'"]+)\1/g,(_,q,v)=>'id='+q+id+'-'+v+q).replace(/url\(#([^)]+)\)/g,(_,v)=>'url(#'+id+'-'+v+')').replace(/((?:xlink:)?href=)(['"])#([^'"]+)\2/g,(_,a,q,v)=>a+q+'#'+id+'-'+v+q);
+ const bg=c.bg||'#CFE0D5';
+ const heads={round:'M29.5 44C29 30 39 25 50 25C62 25 71 32 70.5 46C70 59 60 67 50 67C39 67 30 58 29.5 44Z',angular:'M31 42C31 29 40 24 51 25C64 25 71 33 70 46L69 53L64 62Q58 68 49 67L39 64L32 55Z',long:'M33 42C33 29 40 24 50 24C61 24 68 31 68 42L67 52C66 62 58 69 50 69C42 69 35 63 34 53Z'},head=heads[c.face]||'M31 44C31 31 39 26 50 26C61 26 69 32 69 44V48C69 59 61 66 50 66C39 66 31 58 31 48Z',body=c.shoulders||'M13 104C14 81 30 70 50 70C71 69 87 83 88 104Z';
+ const eyes=m==='happy'?`<path d="M${x-4} 47q4-6 8 0M${z-4} 47q4-6 8 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`:c.eyes==='almond'&&m==='neutral'?`<path d="M${x-3.5} 45.5q3.5-2 7 0M${z-3.5} 45.5q3.5-2 7 0" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="${x}" cy="46" r="2.5" fill="${ink}"/><circle cx="${z}" cy="46" r="2.5" fill="${ink}"/>`:`<ellipse cx="${x-(m==='hmm'?.6:0)}" cy="46" rx="${c.eyes==='wide'?2.8:2.5}" ry="${m==='hmm'?3.2:2.8}" fill="${ink}"/><ellipse cx="${z-(m==='hmm'?.6:0)}" cy="46" rx="2.5" ry="${m==='hmm'?2.1:2.8}" fill="${ink}"/>`;
+ const brow=m==='hmm'?`M${x-4} 38q4-5 8-1M${z-4} 39q4 2 8-1`:m==='happy'?`M${x-4} 39q4-3 8 0M${z-4} 39q4-3 8 0`:`M${x-4} 39.5q4-2 8 0M${z-4} 39.5q4-2 8 0`;
+ const mouth=m==='happy'?`<path d="M41 54Q50 58 59 54Q57 64 50 64Q43 64 41 54Z" fill="${ink}"/><path d="M44 56q6 2 12 0l-1 3H45Z" fill="#FFF3DE"/>`:`<path d="${m==='hmm'?'M44 56Q48 59 53 56L57 55':'M44 55.5Q50 60 56 55.5'}" fill="none" stroke="${ink}" stroke-width="2.8" stroke-linecap="round"/>`;
+ const nose=c.nose==='broad'?'M48 48l-2 5q4 3 8 0':c.nose==='long'?'M49 47l-1 7q2 2 5 0':'M49 49l-1 4q2 1.5 4-.5',tilt=Number.isFinite(c.tilt)?c.tilt:0;
+ return `<svg class="guide" viewBox="0 0 100 100" width="${size==null?64:size}" height="${size==null?64:size}" ${extra||''} aria-hidden="true"><defs><clipPath id="${id}c"><circle cx="50" cy="50" r="50"/></clipPath><linearGradient id="${id}l" x2="1" y2="1"><stop stop-color="white" stop-opacity=".36"/><stop offset=".5" stop-color="white" stop-opacity=".02"/><stop offset="1" stop-color="black" stop-opacity=".17"/></linearGradient><filter id="${id}s" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1" dy="1.5" stdDeviation=".8" flood-opacity=".2"/></filter></defs><g clip-path="url(#${id}c)"><path fill="${bg}" d="M0 0h100v100H0z"/><path fill="url(#${id}l)" opacity=".35" d="M0 0h100v100H0z"/><g transform="rotate(${tilt} 50 74)" filter="url(#${id}s)">${ns(c.back)}<rect x="44" y="58" width="12" height="18" rx="5" fill="${skin}"/><path d="M44 61h12v6q-6 4-12 0Z" fill="${ink}" opacity=".16"/><path d="${body}" fill="${shirt}"/><path d="${body}" fill="url(#${id}l)"/>${ns(c.acc)}<g fill="${skin}"><circle cx="31.5" cy="47" r="4.2"/><circle cx="68.5" cy="47" r="4.2"/></g><path d="${head}" fill="${skin}"/><path d="${head}" fill="url(#${id}l)"/>${eyes}<path d="${brow}" fill="none" stroke="${c.brow||ink}" stroke-width="2.3" stroke-linecap="round"/><path d="${nose}" fill="none" stroke="${ink}" stroke-opacity=".38" stroke-width="1.8" stroke-linecap="round"/>${mouth}${ns(c.front)}</g></g></svg>`.replace(/>\s+</g,'><');
 }
+
 /* De tegenspeler (optioneel): een getekend figuurtje uit lab.js. */
 const tegenspeler = (w=56) => LAB.tegenspeler ? LAB.tegenspeler.svg(w) : '';
 const gerucht = tegenspeler, kameleon = tegenspeler;   /* oude namen, voor bestaande inhoud */
@@ -3506,7 +3537,7 @@ let cur = null;
 function openLesson(id){
   const les = L.find(x=>x.id===id);
   setPath(S.path); app.className='wrap';
-  cur = {les, c:les.per[S.path], step:0, first:{}};
+  cur = {les, c:les.per[S.path], step:0, max:0, first:{}};
   renderStep(); toTop();
 }
 const stepsOf = c => ['intro', ...(c.voorbeeld?['voorbeeld']:[]), ...c.oef.map((_,i)=>'oef'+i), 'slot'];
@@ -3960,6 +3991,8 @@ function renderStep(){
   stopVoorlezen();
   const {les,c,step} = cur;
   const STEPS = stepsOf(c);
+  /* al geziene stappen: terug naar een vorige stap kan via de balk bovenaan */
+  const gezien = Math.max(cur.max||0, step); cur.max = gezien;
   const next = h('button',{class:'btn', onclick:()=>{ cur.step++; renderStep(); toTop(); }}, step===0 ? (c.voorbeeld?'Toon een voorbeeld':'Begin') : 'Verder');
   let body;
   const kind = STEPS[step];
@@ -3985,7 +4018,12 @@ function renderStep(){
   } else {
     body = renderSlot();
   }
-  const segs = h('div',{class:'segs','aria-label':`Stap ${step+1} van ${STEPS.length}`}, STEPS.map((_,i)=>h('i',{class:i<=step?'on':''})));
+  /* een stap die je al zag, opent opnieuw; Verder kan meteen (een oefening telt alleen de eerste keer) */
+  if(step < gezien) next.disabled = false;
+  const naarStap = i => { cur.step = i; renderStep(); toTop(); };
+  const segs = h('nav',{class:'segs','aria-label':`Stap ${step+1} van ${STEPS.length}`}, STEPS.map((_,i)=> i<=gezien && i!==step
+    ? h('button',{type:'button', class: i<step ? 'on' : 'gezien', 'aria-label':`Terug naar stap ${i+1} van ${STEPS.length}`, title:`Stap ${i+1}`, onclick:()=>naarStap(i)})
+    : h('i',{class:i<=step?'on':'', 'aria-current': i===step ? 'step' : null})));
   app.replaceChildren(
     h('div',{class:'lessonBar'},
       h('button',{class:'x','aria-label':'Terug naar de kaart', onclick:()=>{ selArea=les.area; renderMap(); toTop(); }}, '✕'), segs),
